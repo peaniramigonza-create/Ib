@@ -1,0 +1,125 @@
+{
+  "theme": "light",
+  "archetype": "4 (Swiss & High-Contrast) tailored for B2B Manufacturing",
+  "design_philosophy": "Authoritative yet tactile. Emphasize the durability of the uniforms and the premium nature of the craftsmanship ('golden needle'). Rely on high-contrast Navy Blue and White, using Gold as the precision accent.",
+  "colors": {
+    "primary": "#0A192F",
+    "primary_foreground": "#FFFFFF",
+    "accent": "#D4AF37",
+    "accent_foreground": "#0A192F",
+    "background": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "surface_border": "#E2E8F0",
+    "text_main": "#0F172A",
+    "text_muted": "#475569",
+    "medical_green": "#10B981",
+    "industrial_orange": "#F97316"
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Manrope",
+    "scale": {
+      "h1": "text-5xl sm:text-6xl tracking-tight font-black",
+      "h2": "text-3xl sm:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl font-semibold",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm uppercase tracking-[0.2em]"
+    }
+  },
+  "spacing_and_layout": {
+    "section_padding": "py-24 sm:py-32",
+    "container": "max-w-7xl mx-auto px-6 sm:px-8",
+    "grid_bento": "grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8",
+    "border_radius": "rounded-none md:rounded-xl"
+  },
+  "motion_and_interaction": {
+    "hover": "transition-transform duration-300 ease-out hover:-translate-y-1 hover:shadow-xl",
+    "focus": "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D4AF37] focus:outline-none",
+    "entrance": "animate-in fade-in slide-in-from-bottom-8 duration-700 ease-out"
+  },
+  "components": {
+    "button_primary": "bg-[#0A192F] text-white px-8 py-4 font-semibold hover:bg-[#112240] transition-colors inline-flex items-center justify-center data-testid='cta-button'",
+    "button_accent": "bg-[#D4AF37] text-[#0A192F] px-8 py-4 font-bold hover:bg-[#C5A028] transition-colors inline-flex items-center justify-center data-testid='cta-accent-button'",
+    "form_input": "w-full border-b-2 border-slate-200 bg-transparent py-3 px-4 focus:border-[#0A192F] outline-none transition-colors",
+    "card": "group relative overflow-hidden bg-white border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300"
+  },
+  "media": {
+    "hero_carousel": [
+      {
+        "url": "https://static.prod-images.emergentagent.com/jobs/1d05b84b-8f87-4ffa-93d5-f9c656abe329/images/6a488d0216a657efd4efebe806994fcf2a02367ddda7a22dcbfac6012f809dd6.png",
+        "alt": "Línea Médica - Scrubs con búhos",
+        "description": "Medical line hero image showing scrubs with owl prints"
+      },
+      {
+        "url": "https://static.prod-images.emergentagent.com/jobs/1d05b84b-8f87-4ffa-93d5-f9c656abe329/images/3f94b7c4aaf49377a61273b9ec6f718dd215311e4a1d1c6253144f39dd1b9936.png",
+        "alt": "Seguridad Industrial - Camisas alta visibilidad",
+        "description": "Industrial safety hero image showing neon orange shirts"
+      }
+    ],
+    "categories": {
+      "medical": "https://images.unsplash.com/photo-1770836037350-00139eb5df96?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwyfHxtZWRpY2FsJTIwc2NydWJzJTIwaG9zcGl0YWwlMjBwcm9mZXNzaW9uYWxzfGVufDB8fHx8MTc3NzIxMDU1NXww&ixlib=rb-4.1.0&q=85",
+      "industrial": "https://images.unsplash.com/photo-1762073574572-31cf6d0ebba4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxjb25zdHJ1Y3Rpb24lMjB3b3JrZXIlMjBoaWdoJTIwdmlzaWJpbGl0eSUyMG9yYW5nZSUyMHNoaXJ0fGVufDB8fHx8MTc3NzIxMDU1Nnww&ixlib=rb-4.1.0&q=85",
+      "embroidery": "https://static.prod-images.emergentagent.com/jobs/1d05b84b-8f87-4ffa-93d5-f9c656abe329/images/b39be266487b2a8fea5d7804b5eff988369dd45bbde1b621ad075327598610bd.png"
+    },
+    "logos": {
+      "brand_icon": "https://static.prod-images.emergentagent.com/jobs/1d05b84b-8f87-4ffa-93d5-f9c656abe329/images/14db76068aa575f9037073b54c7f16cab635ad43b2f3f266d85c9e3ff6faf122.png",
+      "trust_logos": [
+        "https://images.unsplash.com/photo-1704213684422-cd2543e560d6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHxzcG9uc29yJTIwYnJhbmQlMjBsb2dvJTIwbWluaW1hbHxlbnwwfHx8fDE3NzcyMTA1NTZ8MA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1618243329711-359c196ffb38?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwzfHxzcG9uc29yJTIwYnJhbmQlMjBsb2dvJTIwbWluaW1hbHxlbnwwfHx8fDE3NzcyMTA1NTZ8MA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1618242579640-44870fefec88?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHxzcG9uc29yJTIwYnJhbmQlMjBsb2dvJTIwbWluaW1hbHxlbnwwfHx8fDE3NzcyMTA1NTZ8MA&ixlib=rb-4.1.0&q=85",
+        "https://images.pexels.com/photos/13597064/pexels-photo-13597064.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      ]
+    }
+  },
+  "sections": {
+    "header": {
+      "layout": "Fixed top, backdrop-blur-xl bg-white/90 border-b border-slate-100 z-50",
+      "elements": "Logo left (Aguja dorada icon + IB Uniformes text in Navy). Nav center. CTA right ('Cotizar Ahora' bg-navy text-white)."
+    },
+    "hero": {
+      "layout": "Full width carousel (h-[80vh] min-h-[600px]) relative. Overlay bg-black/40 for text readability.",
+      "elements": "H1 Slogan: 'Vestimos la excelencia de tu equipo.', H2 Subtitle: 'Uniformes empresariales de alta resistencia y diseño exclusivo.', Primary CTA."
+    },
+    "categories": {
+      "layout": "Bento Grid 2 columns. Massive image cards with inner text overlays. Aspect 4:3.",
+      "medical": "Uses 'medical' image. Focus on 'Comodidad y Estilo'.",
+      "industrial": "Uses 'industrial' image. Focus on 'Normativa y Protección'."
+    },
+    "customization": {
+      "layout": "Side by side (Image + Text). Image: Embroidery machine. Text: 'Tu Logo Aquí' - Custom branding.",
+      "elements": "Highlight the 'Aguja Dorada' detail and personalization service."
+    },
+    "trust": {
+      "layout": "Marquee of grayscale client logos.",
+      "elements": "Social proof logos from the 'trust_logos' array."
+    },
+    "quote_form": {
+      "layout": "Card based form inside a split section or centered container with subtle shadow. 'Haz tu pedido hoy!'",
+      "elements": "Fields: Nombre, WhatsApp, Tipo, Cantidad, Logo (radio/checkbox), Fecha (Date picker). Submit btn redirects to WhatsApp. Uses Shadcn components."
+    },
+    "footer": {
+      "layout": "Dark bg (#0A192F) py-16 text-white.",
+      "elements": "'Únete a nuestra comunidad', Social links, Copyright."
+    },
+    "admin_dashboard": {
+      "layout": "Sidebar + Main content area. Strictly functional.",
+      "elements": "List of quote requests. Data table (Shadcn) with status."
+    }
+  },
+  "libraries_and_tools": {
+    "icons": "lucide-react",
+    "components": "shadcn/ui (button, input, select, date-picker, form, card, dialog, table)",
+    "animations": "framer-motion (for scroll reveals), react-fast-marquee (for logos)"
+  },
+  "instructions_to_main_agent": [
+    "Install `lucide-react`, `framer-motion`, `react-fast-marquee`, and `date-fns`.",
+    "Initialize shadcn/ui components: button, card, input, label, select, popover, calendar (for date picker), and table (for admin dashboard).",
+    "Make sure the navigation uses valid links (e.g., #inicio, #linea-medica).",
+    "Quote Form Submission: Save data to backend DB (create a simple API route or SQLite table) AND generate a WhatsApp api link (wa.me) to redirect the user.",
+    "For the Hero Carousel, implement a fading or sliding auto-play slider utilizing framer-motion or a simple React state interval.",
+    "Add a floating WhatsApp button fixed at bottom-right of the screen with z-50.",
+    "Admin Dashboard: Build a simple login screen at `/admin` and a dashboard view that fetches the saved quote requests from the DB.",
+    "Ensure all fonts (`Outfit` and `Manrope`) are imported via Google Fonts in index.css.",
+    "Adhere strictly to the APCA contrast standards and `data-testid` requirements on all interactive elements."
+  ]
+}
