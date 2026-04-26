@@ -1,0 +1,35 @@
+{
+  "summary": "Tested IB Uniformes backend (16 pytest cases — all passed) and frontend (landing, quote form submission with WhatsApp redirect, admin protected route, admin login, dashboard listing 3 quotes with correct stats: total=3, nuevos=2, contactado=1). Backend auth (login/me/logout/protected list/status update) and quote CRUD all working. Quote form submits to /api/quotes, shows success state '¡Solicitud recibida!', and triggers window.open with wa.me URL. Admin login redirects to /admin and dashboard renders quotes table.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AdminDashboard", "issue": "Logout click did not navigate away from /admin; subsequent /admin re-access also stayed on /admin (localStorage Bearer token may not be cleared on logout, so ProtectedRoute still considers user authenticated). User sees no immediate redirect to /admin/login.", "selector": "[data-testid=\"admin-logout\"]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "AdminDashboard - Status column", "issues": ["Status dropdown uses native HTML <select> instead of shadcn/radix Select component used elsewhere in the project — visual inconsistency and limited styling. Consider using shadcn Select for parity."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_ib_uniformes.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Verify AdminDashboard logout: ensure AuthContext.logout() clears localStorage access_token and either navigates to /admin/login (e.g. useNavigate) or that ProtectedRoute reacts to context change immediately.",
+    "Optional: replace native <select> in admin status column with shadcn Select for visual consistency."
+  ],
+  "critical_code_review_comments": [
+    "server.py: clean implementation — bcrypt $2b$ hashes, httpOnly cookie + Bearer fallback, CORS allow_credentials with explicit origins, admin seed is idempotent and updates password if changed. Good.",
+    "No brute-force lockout on /api/auth/login — consider adding rate limiting / lockout after N failures (playbook expectation).",
+    "QuoteForm radio testids use 'si'/'no' strings — fine but mismatch with backend bool. Form correctly maps before POST.",
+    "AdminDashboard uses native <select>; consider shadcn Select for consistency."
+  ],
+  "updated_files": ["/app/backend/tests/test_ib_uniformes.py"],
+  "success_rate": {"backend": "100%", "frontend": "~90%"},
+  "test_credentials": "admin@ibuniformes.com / admin123 (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "Created 1 quote via pytest (TEST_Cliente Uno, medico, qty 25, status set to contactado) and 1 quote via Playwright (TEST_PW User, medico, qty 30). 3 quote rows visible in dashboard.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend pytest at /app/backend/tests/test_ib_uniformes.py — run with `pytest backend/tests/test_ib_uniformes.py -v`. All 16 tests pass against external URL. Frontend admin status dropdown is a native <select>; use `await select.select_option(value='cerrado')` (not role=option). For logout retest: after click, check localStorage.getItem('access_token') is null and URL navigates to /admin/login.",
+  "rca of the issue": "Logout UI bug RCA: AuthContext.logout likely calls API + clears state but does not call navigate('/admin/login') and does not remove the Bearer token from localStorage; ProtectedRoute reads token from storage so user appears authenticated. Mitigation: in AuthContext.logout, do localStorage.removeItem('access_token'), set user=null, then navigate to /admin/login (or rely on ProtectedRoute which should reactively redirect when user/token both fall null)."
+}
