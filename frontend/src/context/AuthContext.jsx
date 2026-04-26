@@ -38,13 +38,14 @@ export function AuthProvider({ children }) {
     };
 
     const logout = async () => {
+        // Clear local state synchronously so ProtectedRoute redirects immediately.
+        localStorage.removeItem("ib_token");
+        setUser(false);
         try {
             await api.post("/auth/logout");
         } catch {
             /* noop */
         }
-        localStorage.removeItem("ib_token");
-        setUser(false);
     };
 
     return (

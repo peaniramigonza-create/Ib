@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { LogOut, RefreshCcw, ExternalLink, Mail, Inbox } from "lucide-react";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
@@ -27,6 +28,7 @@ const statusStyles = {
 
 export default function AdminDashboard() {
     const { user, logout } = useAuth();
+    const navigate = useNavigate();
     const [quotes, setQuotes] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -75,9 +77,9 @@ export default function AdminDashboard() {
                         </div>
                     </div>
                     <button
-                        onClick={() => {
-                            logout();
-                            window.location.href = "/admin/login";
+                        onClick={async () => {
+                            await logout();
+                            navigate("/admin/login", { replace: true });
                         }}
                         className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-[#0A192F]"
                         data-testid="admin-logout"
